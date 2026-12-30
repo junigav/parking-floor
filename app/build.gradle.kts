@@ -8,10 +8,10 @@ android {
 
     defaultConfig {
         applicationId = "com.parkingfloor"
-        minSdk = 34 // 갤럭시 Z 폴드6 출시 버전(Android 14)
+        minSdk = 30 // Android 11 이상: 노트20(테스트폰, 최대 Android 13), Z 폴드6
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
