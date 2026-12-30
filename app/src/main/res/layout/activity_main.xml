@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView style="@style/Label" android:text="@string/car_floor" />
+        <TextView android:id="@+id/floor"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/floor_unknown" android:textSize="88sp" android:textStyle="bold" />
+        <TextView android:id="@+id/status" style="@style/Label" android:gravity="center" />
+
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/floorDown" style="@style/RowButton" android:text="@string/floor_down" />
+            <Button android:id="@+id/floorUp" style="@style/RowButton" android:text="@string/floor_up" />
+        </LinearLayout>
+
+        <Button android:id="@+id/markPark" style="@style/BigButton" android:text="@string/mark_park" />
+        <Button android:id="@+id/markRef" style="@style/BigButton" android:text="@string/mark_ref" />
+
+        <TextView style="@style/Label" android:layout_marginTop="24dp" android:text="@string/ref_floor" />
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/refDown" style="@style/RowButton" android:text="@string/decrease" android:contentDescription="기준층 내리기" />
+            <TextView android:id="@+id/refFloor" style="@style/RowValue" />
+            <Button android:id="@+id/refUp" style="@style/RowButton" android:text="@string/increase" android:contentDescription="기준층 올리기" />
+        </LinearLayout>
+
+        <TextView style="@style/Label" android:text="@string/floor_height" />
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/heightDown" style="@style/RowButton" android:text="@string/decrease" android:contentDescription="층 높이 줄이기" />
+            <TextView android:id="@+id/height" style="@style/RowValue" />
+            <Button android:id="@+id/heightUp" style="@style/RowButton" android:text="@string/increase" android:contentDescription="층 높이 늘리기" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/live" style="@style/Label" />
+        <TextView style="@style/Label" android:gravity="center" android:text="@string/tip" />
+        <Button android:id="@+id/reset" style="@style/BigButton" android:text="@string/reset" />
+    </LinearLayout>
+</ScrollView>
