@@ -6,6 +6,7 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Intent
 import android.graphics.ImageDecoder
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
@@ -49,6 +50,7 @@ class MainActivity : BaseActivity() {
         click(R.id.editMemo) {
             ask("기둥 번호나 메모", store.memo, "예: B2 C-14") { store.memo = it; render() }
         }
+        click(R.id.openMap) { openMap() }
         click(R.id.takePhoto) { takePhoto() }
         click(R.id.photo) { showPhoto() }
         // 앱별 밝기 설정은 Android 12부터 가능. 그 아래는 폰 설정을 따른다
@@ -158,7 +160,10 @@ class MainActivity : BaseActivity() {
         val here = fix?.let { Spot(it.latitude, it.longitude) }
         if (here != null && store.park != null && store.carSpot == null &&
             SystemClock.elapsedRealtime() < waitSpotUntil
-        ) store.carSpot = here
+        ) {
+            store.carSpot = here
+            renderMap()
+        }
 
         val car = store.carSpot
         val arrow = view(R.id.arrow)
@@ -184,6 +189,27 @@ class MainActivity : BaseActivity() {
             if (abs(angle - arrow.rotation) > 2) arrow.rotation = angle
         }
         text(R.id.distance, "${Geo.compass(bearing)}으로 직선거리 약 ${meters.roundToInt()}m (오차 약 ${error}m)")
+    }
+
+    /** 차 좌표가 있으면 차, 없으면(주로 지하) 등록한 장소의 위치와 이름표. */
+    private fun mapTarget(): Pair<Spot, String>? {
+        val place = store.current()
+        store.carSpot?.let { return it to "내 차" }
+        return place.spot?.let { it to place.name }
+    }
+
+    private fun renderMap() {
+        visible(R.id.openMap, mapTarget() != null)
+        text(R.id.openMap, if (store.carSpot != null) "차 위치를 지도에서 보기" else "이 장소를 지도에서 보기")
+    }
+
+    private fun openMap() {
+        val (spot, label) = mapTarget() ?: return
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Geo.mapUri(spot, label))))
+        } catch (_: ActivityNotFoundException) {
+            toast("지도 앱을 찾지 못했습니다.")
+        }
     }
 
     private fun choosePlace() {
@@ -325,6 +351,7 @@ class MainActivity : BaseActivity() {
         visible(R.id.memo, store.memo.isNotEmpty())
         text(R.id.memo, store.memo)
         renderPhoto()
+        renderMap()
 
         if (park == null || ref == null) {
             visible(R.id.chip, false)

@@ -118,6 +118,11 @@ class FloorCalculatorTest {
         assertEquals("남서쪽", Geo.compass(225.0))
     }
 
+    @Test fun mapUriEscapesLabel() {
+        assertEquals("geo:37.566300,126.977900?q=37.566300,126.977900(A%20%26%20B%28%EC%B0%A8%29)",
+            Geo.mapUri(Spot(37.5663, 126.9779), "A & B(차)"))
+    }
+
     @Test fun particleFollowsSound() {
         assertEquals("B1로", FloorCalculator.labelTo(-1))
         assertEquals("B3으로", FloorCalculator.labelTo(-3))

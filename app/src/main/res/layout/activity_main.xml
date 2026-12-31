@@ -58,6 +58,8 @@
             </LinearLayout>
         </LinearLayout>
 
+        <Button android:id="@+id/openMap" style="@style/Btn.Outline" android:visibility="gone" />
+
         <Button android:id="@+id/markPark" style="@style/Btn.Primary" android:layout_marginTop="20dp" android:text="@string/mark_park" />
 
         <TextView style="@style/Label" android:layout_marginTop="20dp" android:text="@string/ref_floor" />

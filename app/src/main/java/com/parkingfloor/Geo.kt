@@ -1,5 +1,7 @@
 package com.parkingfloor
 
+import java.net.URLEncoder
+import java.util.Locale
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -34,6 +36,12 @@ object Geo {
         listOf("북", "북동", "동", "남동", "남", "남서", "서", "북서")[((bearing + 22.5) / 45).toInt() % 8] + "쪽"
 
     private const val NEAR_M = 200.0
+
+    /** 설치된 지도 앱이 이름표와 함께 표시하는 주소. */
+    fun mapUri(spot: Spot, label: String): String {
+        val at = String.format(Locale.US, "%.6f,%.6f", spot.lat, spot.lng)
+        return "geo:$at?q=$at(${URLEncoder.encode(label, "UTF-8").replace("+", "%20")})"
+    }
 
     /** 200m 안에서 가장 가까운 등록 장소. */
     fun nearest(here: Spot, places: List<Place>): Place? =
