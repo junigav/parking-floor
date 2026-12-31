@@ -3,42 +3,102 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:orientation="vertical">
 
-        <LinearLayout style="@style/Row">
-            <Button android:id="@+id/place" style="@style/RowButton" android:layout_weight="2" />
-            <Button android:id="@+id/managePlace" style="@style/RowButton" android:text="@string/manage_place" />
+        <LinearLayout android:id="@+id/header" style="@style/Header">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <Button android:id="@+id/place" style="@style/Btn.Half"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:ellipsize="end" android:gravity="start|center_vertical" android:maxLines="2"
+                    android:paddingStart="0dp" android:paddingEnd="8dp"
+                    android:textColor="@android:color/white" android:textSize="20sp" />
+                <Button android:id="@+id/managePlace" style="@style/Btn"
+                    android:layout_width="wrap_content" android:layout_marginTop="0dp"
+                    android:background="@drawable/bg_dark" android:paddingStart="16dp" android:paddingEnd="16dp"
+                    android:text="@string/manage_place" android:textColor="@android:color/white" />
+            </LinearLayout>
+            <TextView android:id="@+id/floor"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/floor_unknown" android:textColor="@android:color/white"
+                android:textSize="104sp" android:textStyle="bold" />
+            <TextView android:id="@+id/status"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@android:color/white" android:textSize="16sp" />
+            <TextView android:id="@+id/chip"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:background="@drawable/bg_chip"
+                android:paddingStart="12dp" android:paddingTop="8dp" android:paddingEnd="12dp" android:paddingBottom="8dp"
+                android:textColor="@color/on_lime" android:textSize="14sp" android:textStyle="bold" android:visibility="gone" />
         </LinearLayout>
-        <Button android:id="@+id/nearby" style="@style/BigButton" android:visibility="gone" />
-        <TextView android:id="@+id/floor"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/floor_unknown" android:textSize="88sp" android:textStyle="bold" />
-        <TextView android:id="@+id/status" style="@style/Label" android:gravity="center" />
 
-        <LinearLayout style="@style/Row">
-            <Button android:id="@+id/floorDown" style="@style/RowButton" android:text="@string/floor_down" />
-            <Button android:id="@+id/floorUp" style="@style/RowButton" android:text="@string/floor_up" />
+        <LinearLayout style="@style/Body">
+        <Button android:id="@+id/nearby" style="@style/Btn.Outline" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/toCar"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <TextView style="@style/Section" android:layout_marginTop="16dp" android:text="@string/to_car" />
+            <TextView android:id="@+id/relFloor" style="@style/Label" android:layout_marginTop="4dp"
+                android:textColor="@color/ink" android:textSize="20sp" />
+            <LinearLayout android:id="@+id/distanceRow" style="@style/Row" android:layout_marginTop="4dp">
+                <TextView android:id="@+id/arrow"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:gravity="center" android:importantForAccessibility="no"
+                    android:text="@string/arrow" android:textColor="@color/outline" android:textSize="30sp" android:textStyle="bold" />
+                <TextView android:id="@+id/distance"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="8dp" android:textColor="@color/ink" android:textSize="16sp" />
+            </LinearLayout>
         </LinearLayout>
-        <Button android:id="@+id/saveFloor" style="@style/BigButton" android:text="@string/save_floor" />
 
-        <Button android:id="@+id/markPark" style="@style/BigButton" android:layout_marginTop="24dp" android:text="@string/mark_park" />
-        <Button android:id="@+id/markRef" style="@style/BigButton" android:text="@string/mark_ref" />
+        <Button android:id="@+id/markPark" style="@style/Btn.Primary" android:layout_marginTop="20dp" android:text="@string/mark_park" />
 
-        <TextView style="@style/Label" android:text="@string/ref_floor" />
+        <TextView style="@style/Label" android:layout_marginTop="20dp" android:text="@string/ref_floor" />
         <LinearLayout style="@style/Row">
-            <Button android:id="@+id/refDown" style="@style/RowButton" android:text="@string/decrease" android:contentDescription="@string/cd_ref_down" />
+            <Button android:id="@+id/refDown" style="@style/Btn.Half" android:text="@string/decrease" android:contentDescription="@string/cd_ref_down" />
             <TextView android:id="@+id/refFloor" style="@style/RowValue" />
-            <Button android:id="@+id/refUp" style="@style/RowButton" android:text="@string/increase" android:contentDescription="@string/cd_ref_up" />
+            <Button android:id="@+id/refUp" style="@style/Btn.Half" android:text="@string/increase" android:contentDescription="@string/cd_ref_up" />
         </LinearLayout>
-        <TextView android:id="@+id/live" style="@style/Label" />
-        <TextView style="@style/Label" android:gravity="center" android:text="@string/tip" />
-        <Button android:id="@+id/reset" style="@style/BigButton" android:text="@string/reset" />
+        <Button android:id="@+id/markRef" style="@style/Btn" />
+        <TextView android:id="@+id/live" style="@style/Label" android:layout_marginTop="8dp" android:textSize="14sp" />
+
+        <LinearLayout android:id="@+id/fix"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <TextView style="@style/Section" android:text="@string/fix_floor" />
+            <LinearLayout style="@style/Row">
+                <Button android:id="@+id/floorDown" style="@style/Btn.Half" android:layout_marginEnd="12dp" android:text="@string/floor_down" />
+                <Button android:id="@+id/floorUp" style="@style/Btn.Half" android:text="@string/floor_up" />
+            </LinearLayout>
+            <Button android:id="@+id/saveFloor" style="@style/Btn.Outline" android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/notes"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+            <TextView style="@style/Section" android:text="@string/memo_title" />
+            <TextView android:id="@+id/memo" style="@style/Label" android:layout_marginTop="4dp"
+                android:textColor="@color/ink" android:textSize="22sp" android:textStyle="bold" android:visibility="gone" />
+            <ImageView android:id="@+id/photo"
+                android:layout_width="match_parent" android:layout_height="200dp"
+                android:layout_marginTop="12dp" android:contentDescription="@string/photo_desc"
+                android:scaleType="centerCrop" android:visibility="gone" />
+            <LinearLayout style="@style/Row">
+                <Button android:id="@+id/editMemo" style="@style/Btn.Half" android:layout_marginEnd="12dp" android:text="@string/memo_button" />
+                <Button android:id="@+id/takePhoto" style="@style/Btn.Half" android:text="@string/photo_button" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/Label" android:layout_marginTop="24dp" android:text="@string/tip" android:textSize="14sp" />
+        <Button android:id="@+id/nightMode" style="@style/Btn" />
+        <Button android:id="@+id/reset" style="@style/Btn" android:text="@string/reset" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

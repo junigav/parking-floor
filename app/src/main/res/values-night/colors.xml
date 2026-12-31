@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface">#0F1513</color>
+    <color name="header">#07382B</color>
+    <color name="header_button">#0E5441</color>
+    <color name="primary">#0E7A5C</color>
+    <color name="soft">#1D2A26</color>
+    <color name="on_soft">#CDEBDF</color>
+    <color name="outline">#7FD6B8</color>
+    <color name="ink">#F1F5F3</color>
+    <color name="ink_soft">#B4BFBA</color>
+    <color name="ripple">#33FFFFFF</color>
+    <bool name="light_bars">false</bool>
+</resources>

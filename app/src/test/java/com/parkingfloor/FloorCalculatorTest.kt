@@ -14,7 +14,7 @@ class FloorCalculatorTest {
     private val plain = Place(1, "기본")
     private fun pressureAt(heightM: Double) = ref * exp(-heightM / 8434.0)
     private fun floorAt(heightM: Double, place: Place) =
-        FloorCalculator.carFloor(ref, pressureAt(heightM), place)
+        FloorCalculator.floorAt(Reading(ref, 0, place.refFloor), pressureAt(heightM), place)
 
     @Test fun labelsSkipZero() {
         assertEquals("2층", FloorCalculator.label(1))
@@ -29,7 +29,7 @@ class FloorCalculatorTest {
 
     @Test fun detectsEveryFloorWithSensorNoise() {
         for (floor in -7..10) for (noise in listOf(-0.06, 0.0, 0.06)) {
-            val r = FloorCalculator.carFloor(ref, pressureAt(floor * 3.3) + noise, plain)
+            val r = FloorCalculator.floorAt(Reading(ref, 0), pressureAt(floor * 3.3) + noise, plain)
             assertEquals(floor, r.floorIndex)
             assertFalse(r.ambiguous)
         }
@@ -93,6 +93,29 @@ class FloorCalculatorTest {
         assertEquals("서울시청", Geo.suggestName("서울시청", "세종대로", "110", null))
         assertEquals("서울특별시 중구", Geo.suggestName(null, null, null, "대한민국 서울특별시 중구"))
         assertNull(Geo.suggestName(null, null, null, null))
+    }
+
+    @Test fun describesCarFromWhereIAm() {
+        assertEquals("차는 2개 층 아래, 약 7m", FloorCalculator.relative(-2, -6.6, 0, 0.0))
+        assertEquals("차는 3개 층 위, 약 10m", FloorCalculator.relative(1, 3.3, -2, -6.6))
+        assertEquals("차와 같은 층입니다", FloorCalculator.relative(-2, -6.6, -2, -6.4))
+    }
+
+    @Test fun reMeasuringOnAnotherFloorKeepsRelativeCorrect() {
+        // 주차는 1층 기준으로 B2, 날씨로 기압이 3hPa 내려간 뒤 3층에서 기준을 다시 잰 경우
+        val car = FloorCalculator.heightAt(Reading(ref, 0, 0), pressureAt(-6.6), plain)
+        val now = Reading(pressureAt(6.6) - 3, 1, 2)
+        val me = FloorCalculator.heightAt(now, now.hpa, plain)
+        assertEquals("차는 4개 층 아래, 약 13m",
+            FloorCalculator.relative(-2, car, FloorCalculator.floorAt(now, now.hpa, plain).floorIndex, me))
+    }
+
+    @Test fun bearingAndCompass() {
+        val here = Spot(37.5663, 126.9779)
+        assertEquals(0.0, here.bearingTo(Spot(37.5763, 126.9779)), 0.1)
+        assertEquals(90.0, here.bearingTo(Spot(37.5663, 126.9879)), 0.1)
+        assertEquals("북쪽", Geo.compass(350.0))
+        assertEquals("남서쪽", Geo.compass(225.0))
     }
 
     @Test fun particleFollowsSound() {

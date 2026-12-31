@@ -3,52 +3,54 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:orientation="vertical">
 
-        <TextView android:id="@+id/title"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textSize="28sp" android:textStyle="bold" />
-        <LinearLayout style="@style/Row">
-            <Button android:id="@+id/rename" style="@style/RowButton" android:text="@string/rename" />
-            <Button android:id="@+id/delete" style="@style/RowButton" android:text="@string/delete_place" />
+        <LinearLayout android:id="@+id/header" style="@style/Header">
+            <TextView android:id="@+id/title"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@android:color/white" android:textSize="28sp" android:textStyle="bold" />
         </LinearLayout>
 
-        <Button android:id="@+id/suggest" style="@style/BigButton" android:text="@string/suggest" />
-        <TextView android:id="@+id/spot" style="@style/Label" android:gravity="center" />
-
-        <TextView style="@style/Label" android:text="@string/basement_height" />
+        <LinearLayout style="@style/Body">
         <LinearLayout style="@style/Row">
-            <Button android:id="@+id/basementDown" style="@style/RowButton" android:text="@string/decrease" android:contentDescription="@string/cd_basement_down" />
+            <Button android:id="@+id/rename" style="@style/Btn.Half" android:layout_marginEnd="12dp" android:text="@string/rename" />
+            <Button android:id="@+id/delete" style="@style/Btn.Half" android:text="@string/delete_place" />
+        </LinearLayout>
+        <Button android:id="@+id/suggest" style="@style/Btn.Outline" android:text="@string/suggest" />
+        <TextView android:id="@+id/spot" style="@style/Label" android:textSize="14sp" />
+
+        <TextView style="@style/Section" android:text="@string/basement_height" />
+        <LinearLayout style="@style/Row">
+            <Button android:id="@+id/basementDown" style="@style/Btn.Half" android:text="@string/decrease" android:contentDescription="@string/cd_basement_down" />
             <TextView android:id="@+id/basement" style="@style/RowValue" />
-            <Button android:id="@+id/basementUp" style="@style/RowButton" android:text="@string/increase" android:contentDescription="@string/cd_basement_up" />
+            <Button android:id="@+id/basementUp" style="@style/Btn.Half" android:text="@string/increase" android:contentDescription="@string/cd_basement_up" />
         </LinearLayout>
-        <TextView style="@style/Label" android:text="@string/ground_height" />
+        <TextView style="@style/Section" android:text="@string/ground_height" />
         <LinearLayout style="@style/Row">
-            <Button android:id="@+id/groundDown" style="@style/RowButton" android:text="@string/decrease" android:contentDescription="@string/cd_ground_down" />
+            <Button android:id="@+id/groundDown" style="@style/Btn.Half" android:text="@string/decrease" android:contentDescription="@string/cd_ground_down" />
             <TextView android:id="@+id/ground" style="@style/RowValue" />
-            <Button android:id="@+id/groundUp" style="@style/RowButton" android:text="@string/increase" android:contentDescription="@string/cd_ground_up" />
+            <Button android:id="@+id/groundUp" style="@style/Btn.Half" android:text="@string/increase" android:contentDescription="@string/cd_ground_up" />
         </LinearLayout>
-        <TextView style="@style/Label" android:layout_marginTop="24dp" android:text="@string/calibrate_title" android:textStyle="bold" />
-        <Button android:id="@+id/markRef" style="@style/BigButton" />
+        <TextView style="@style/Section" android:text="@string/calibrate_title" />
+        <Button android:id="@+id/markRef" style="@style/Btn" />
         <LinearLayout style="@style/Row">
-            <Button android:id="@+id/calDown" style="@style/RowButton" android:text="@string/decrease" android:contentDescription="@string/cd_cal_down" />
+            <Button android:id="@+id/calDown" style="@style/Btn.Half" android:text="@string/decrease" android:contentDescription="@string/cd_cal_down" />
             <TextView android:id="@+id/calFloor" style="@style/RowValue" />
-            <Button android:id="@+id/calUp" style="@style/RowButton" android:text="@string/increase" android:contentDescription="@string/cd_cal_up" />
+            <Button android:id="@+id/calUp" style="@style/Btn.Half" android:text="@string/increase" android:contentDescription="@string/cd_cal_up" />
         </LinearLayout>
-        <TextView android:id="@+id/live" style="@style/Label" android:gravity="center" />
-        <Button android:id="@+id/saveFloor" style="@style/BigButton" />
+        <TextView android:id="@+id/live" style="@style/Label" />
+        <Button android:id="@+id/saveFloor" style="@style/Btn.Primary" />
 
         <TextView android:id="@+id/savedTitle" style="@style/Label" android:layout_marginTop="24dp" />
         <LinearLayout android:id="@+id/saved"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" />
-        <Button android:id="@+id/back" style="@style/BigButton" android:text="@string/back" />
+        <Button android:id="@+id/back" style="@style/Btn" android:text="@string/back" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

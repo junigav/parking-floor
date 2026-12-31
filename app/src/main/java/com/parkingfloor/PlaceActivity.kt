@@ -34,9 +34,7 @@ class PlaceActivity : BaseActivity() {
         click(R.id.calDown) { moveFloor(-1) }
         click(R.id.markRef) {
             barometer.hpa?.let {
-                store.ref = Store.Reading(it, System.currentTimeMillis())
-                store.park = null // 이전 주차 기록은 새 기준과 비교할 수 없다
-                store.adjust = 0
+                store.markRef(Reading(it, System.currentTimeMillis(), store.current().refFloor))
                 render()
             }
         }
@@ -72,15 +70,11 @@ class PlaceActivity : BaseActivity() {
         render()
     }
 
-    private fun freshRef() =
-        store.ref?.takeIf { System.currentTimeMillis() - it.at in 0..FloorCalculator.MAX_GAP_MS }
-
     /** 최근 기준층 기압 대비 현재 위치의 높이(1층 바닥 기준). */
     private fun currentHeight(): Double? {
-        val ref = freshRef() ?: return null
+        val ref = store.freshRef() ?: return null
         val hpa = barometer.hpa ?: return null
-        val p = store.current()
-        return p.heightOf(p.refFloor) + FloorCalculator.heightDiff(ref.hpa, hpa)
+        return FloorCalculator.heightAt(ref, hpa, store.current())
     }
 
     private fun save() {
@@ -121,7 +115,7 @@ class PlaceActivity : BaseActivity() {
         text(R.id.savedTitle, if (p.measured.isEmpty()) "저장된 층이 없습니다. 지금은 층고로 추정합니다."
             else "저장된 층 (누르면 삭제)")
         p.measured.toSortedMap(reverseOrder()).forEach { (f, h) ->
-            list.addView(Button(this, null, android.R.attr.borderlessButtonStyle).apply {
+            list.addView(Button(this, null, 0, R.style.Btn).apply {
                 text = "${FloorCalculator.label(f)}   ${meters(h)}"
                 textSize = 17f
                 setOnClickListener { confirmRemove(f) }
