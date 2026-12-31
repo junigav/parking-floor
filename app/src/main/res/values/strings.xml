@@ -1,16 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">내 차 몇 층</string>
-    <string name="car_floor">내 차 위치</string>
     <string name="floor_unknown">–</string>
     <string name="floor_up">층 +1</string>
     <string name="floor_down">층 −1</string>
+    <string name="save_floor">이 층으로 보정 저장</string>
     <string name="ref_floor">기준층 (지금 층을 아는 곳)</string>
     <string name="mark_ref">지금 기준층에 있어요</string>
     <string name="mark_park">여기에 주차했어요</string>
-    <string name="floor_height">한 층 높이</string>
     <string name="reset">새로 시작</string>
     <string name="increase">+</string>
     <string name="decrease">−</string>
     <string name="tip">두 버튼은 어느 순서로 눌러도 됩니다. 주차 버튼은 차에서 내린 뒤 누르고, 두 측정은 30분 안에 마치는 것이 정확합니다.</string>
+    <string name="manage_place">층 보정</string>
+    <string name="suggest">현재 위치로 이름 제안</string>
+    <string name="spot_none">저장된 위치 없음. 좌표는 주소로 바꿀 때만 폰의 주소 변환 서비스로 전송됩니다.</string>
+    <string name="spot_saved">위치 저장됨. 근처에서 앱을 열면 이 장소를 제안합니다.</string>
+    <string name="rename">이름 변경</string>
+    <string name="delete_place">장소 삭제</string>
+    <string name="basement_height">지하 한 층 높이</string>
+    <string name="ground_height">지상 한 층 높이</string>
+    <string name="calibrate_title">층별 보정</string>
+    <string name="back">완료</string>
+    <string name="cd_ref_down">기준층 내리기</string>
+    <string name="cd_ref_up">기준층 올리기</string>
+    <string name="cd_basement_down">지하 층 높이 줄이기</string>
+    <string name="cd_basement_up">지하 층 높이 늘리기</string>
+    <string name="cd_ground_down">지상 층 높이 줄이기</string>
+    <string name="cd_ground_up">지상 층 높이 늘리기</string>
+    <string name="cd_cal_down">보정할 층 내리기</string>
+    <string name="cd_cal_up">보정할 층 올리기</string>
 </resources>
