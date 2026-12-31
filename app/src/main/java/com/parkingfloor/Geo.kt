@@ -56,6 +56,16 @@ object Geo {
         }
         val street = road?.trim()?.takeIf { it.isNotEmpty() }
             ?.let { r -> listOfNotNull(r, number?.trim()?.takeIf { it.isNotEmpty() }).joinToString(" ") }
-        return building ?: street ?: line?.removePrefix("대한민국")?.trim()?.takeIf { it.isNotEmpty() }
+        return building ?: street ?: trimCountry(line)
+    }
+
+    fun trimCountry(line: String?): String? =
+        line?.removePrefix("대한민국")?.trim()?.takeIf { it.isNotEmpty() }
+
+    /** 지도 앱에서 복사한 "37.5663, 126.9779" 형식의 좌표. 그 밖의 글자는 null. */
+    fun parseSpot(text: String): Spot? {
+        val m = Regex("""\(?(-?\d{1,2}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)\)?""").matchEntire(text.trim()) ?: return null
+        val spot = Spot(m.groupValues[1].toDouble(), m.groupValues[2].toDouble())
+        return spot.takeIf { it.lat in -90.0..90.0 && it.lng in -180.0..180.0 }
     }
 }

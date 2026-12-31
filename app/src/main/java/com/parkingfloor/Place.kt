@@ -14,6 +14,8 @@ data class Place(
     val groundCm: Int = 330,
     val measured: Map<Int, Double> = emptyMap(),
     val spot: Spot? = null,
+    /** 이 장소를 등록한 사용자. */
+    val user: String = DEFAULT_USER,
 ) {
     private val known = (measured + (0 to 0.0)).toSortedMap()
 
@@ -43,12 +45,13 @@ data class Place(
     }
 
     fun toJson(): JSONObject = JSONObject()
-        .put("id", id).put("name", name).put("refFloor", refFloor)
+        .put("id", id).put("name", name).put("user", user).put("refFloor", refFloor)
         .put("basementCm", basementCm).put("groundCm", groundCm)
         .put("measured", JSONObject().also { o -> measured.forEach { (f, h) -> o.put(f.toString(), h) } })
         .also { o -> spot?.let { o.put("lat", it.lat).put("lng", it.lng) } }
 
     companion object {
+        const val DEFAULT_USER = "기본 사용자"
         private const val MIN_GAP_M = 1.5
 
         fun fromJson(o: JSONObject): Place {
@@ -58,6 +61,7 @@ data class Place(
                 o.getInt("basementCm"), o.getInt("groundCm"),
                 m.keys().asSequence().associate { it.toInt() to m.getDouble(it) },
                 if (o.has("lat")) Spot(o.getDouble("lat"), o.getDouble("lng")) else null,
+                o.optString("user", DEFAULT_USER),
             )
         }
     }

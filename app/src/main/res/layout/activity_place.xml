@@ -17,11 +17,13 @@
         </LinearLayout>
 
         <LinearLayout style="@style/Body">
+        <Button android:id="@+id/user" style="@style/Btn.Outline" android:layout_marginBottom="12dp" />
         <LinearLayout style="@style/Row">
             <Button android:id="@+id/rename" style="@style/Btn.Half" android:layout_marginEnd="12dp" android:text="@string/rename" />
             <Button android:id="@+id/delete" style="@style/Btn.Half" android:text="@string/delete_place" />
         </LinearLayout>
         <Button android:id="@+id/suggest" style="@style/Btn.Outline" android:text="@string/suggest" />
+        <Button android:id="@+id/search" style="@style/Btn.Outline" android:text="@string/search" />
         <TextView android:id="@+id/spot" style="@style/Label" android:textSize="14sp" />
 
         <TextView style="@style/Section" android:text="@string/basement_height" />

@@ -37,8 +37,8 @@ abstract class BaseActivity : Activity() {
     }
     protected fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
 
-    protected fun askName(title: String, initial: String, onOk: (String) -> Unit) =
-        ask(title, initial, "예: 집, 회사, 마트") { name ->
+    protected fun askName(title: String, initial: String, hint: String = "예: 집, 회사, 마트", onOk: (String) -> Unit) =
+        ask(title, initial, hint) { name ->
             if (name.isEmpty()) toast("이름을 입력해 주세요.") else onOk(name)
         }
 
@@ -78,6 +78,33 @@ abstract class BaseActivity : Activity() {
                 if (isFinishing || isDestroyed) return@nameOf
                 if (name == null) toast("주소를 찾지 못했습니다. 이름을 직접 입력해 주세요.")
                 askName(title, name ?: fallback) { onOk(it, spot) }
+            }
+        }
+    }
+
+    /** 주소·건물명이나 지도에서 복사한 좌표로 위치를 찾아, 고칠 수 있는 이름 입력창을 띄운다. */
+    protected fun searchPlace(title: String, onOk: (String, Spot) -> Unit) {
+        ask("주소로 찾기", "", "주소, 건물명 또는 좌표") { query ->
+            if (query.isEmpty()) return@ask toast("주소를 입력해 주세요.")
+            toast("찾는 중…")
+            val spot = Geo.parseSpot(query)
+            if (spot != null) {
+                locator.nameOf(spot) { name ->
+                    if (isFinishing || isDestroyed) return@nameOf
+                    if (name == null) toast("주소를 찾지 못했습니다. 이름을 직접 입력해 주세요.")
+                    askName(title, name.orEmpty()) { onOk(it, spot) }
+                }
+            } else locator.search(query) { found ->
+                if (isFinishing || isDestroyed) return@search
+                when {
+                    found == null -> toast("주소 검색에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.")
+                    found.isEmpty() -> toast("찾지 못했습니다. 도로명 주소나 지도에서 복사한 좌표로 다시 시도해 주세요.")
+                    else -> AlertDialog.Builder(this).setTitle("위치 선택")
+                        .setItems(found.map { it.address }.toTypedArray()) { _, i ->
+                            askName(title, found[i].name) { onOk(it, found[i].spot) }
+                        }
+                        .setNegativeButton("취소", null).show()
+                }
             }
         }
     }

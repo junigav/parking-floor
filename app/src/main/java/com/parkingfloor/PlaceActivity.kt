@@ -19,11 +19,15 @@ class PlaceActivity : BaseActivity() {
         barometer = Barometer(this, ::updateLive)
         floor = savedInstanceState?.getInt("floor") ?: -1
 
+        click(R.id.user) { chooseUser() }
         click(R.id.rename) {
             askName("장소 이름", store.current().name) { n -> change { it.copy(name = n) } }
         }
         click(R.id.suggest) {
             suggestPlace("장소 이름", store.current().name) { n, s -> change { it.copy(name = n, spot = s) } }
+        }
+        click(R.id.search) {
+            searchPlace("장소 이름") { n, s -> change { it.copy(name = n, spot = s) } }
         }
         click(R.id.delete) { confirmDelete() }
         click(R.id.basementUp) { change { it.copy(basementCm = (it.basementCm + 10).coerceAtMost(600)) } }
@@ -102,6 +106,7 @@ class PlaceActivity : BaseActivity() {
     private fun render() {
         val p = store.current()
         text(R.id.title, p.name)
+        text(R.id.user, "사용자: ${p.user} ▾")
         text(R.id.spot, getString(if (p.spot == null) R.string.spot_none else R.string.spot_saved))
         text(R.id.basement, String.format(Locale.KOREA, "%.1f m", p.basementCm / 100.0))
         text(R.id.ground, String.format(Locale.KOREA, "%.1f m", p.groundCm / 100.0))
@@ -122,6 +127,43 @@ class PlaceActivity : BaseActivity() {
             })
         }
         updateLive()
+    }
+
+    private fun chooseUser() {
+        val users = store.users()
+        val actions = listOf("＋ 새 사용자", "'${store.user}' 이름 변경") +
+            if (users.size > 1) listOf("'${store.user}' 삭제") else emptyList()
+        AlertDialog.Builder(this).setTitle("장소를 설정하는 사용자")
+            .setItems((users + actions).toTypedArray()) { _, i ->
+                when (i - users.size) {
+                    0 -> askUser("새 사용자", "") { n -> confirmSwitch { store.addUser(n) } }
+                    1 -> askUser("사용자 이름", store.user) { store.renameUser(it); render() }
+                    2 -> confirmDeleteUser()
+                    else -> if (users[i] != store.user) confirmSwitch { store.selectUser(users[i]) }
+                }
+            }.show()
+    }
+
+    private fun askUser(title: String, initial: String, onOk: (String) -> Unit) =
+        askName(title, initial, "예: 아빠, 엄마") { n ->
+            if (n != initial && n in store.users()) toast("이미 있는 사용자입니다.") else onOk(n)
+        }
+
+    /** 차의 층은 현재 장소의 층고로 계산하므로, 주차 중이면 바뀔 수 있음을 먼저 알린다. */
+    private fun confirmSwitch(action: () -> Unit) {
+        val run = { action(); render() }
+        if (store.park == null) return run()
+        AlertDialog.Builder(this)
+            .setMessage("주차 기록은 그대로 두고, 차의 층을 바꾼 사용자의 장소 기준으로 다시 계산합니다. 바꿀까요?")
+            .setPositiveButton("바꾸기") { _, _ -> run() }
+            .setNegativeButton("취소", null).show()
+    }
+
+    private fun confirmDeleteUser() {
+        AlertDialog.Builder(this)
+            .setMessage("'${store.user}' 사용자와 등록한 장소 ${store.places().size}곳, 층 보정값을 모두 삭제할까요?")
+            .setPositiveButton("삭제") { _, _ -> store.deleteUser(); render() }
+            .setNegativeButton("취소", null).show()
     }
 
     private fun confirmRemove(f: Int) {

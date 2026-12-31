@@ -214,12 +214,13 @@ class MainActivity : BaseActivity() {
 
     private fun choosePlace() {
         val places = store.places()
-        val names = places.map { it.name } + listOf("＋ 현재 위치로 새 장소", "＋ 직접 입력해 새 장소")
+        val names = places.map { it.name } + listOf("＋ 현재 위치로 새 장소", "＋ 주소로 찾아 새 장소", "＋ 직접 입력해 새 장소")
         AlertDialog.Builder(this).setTitle("장소 선택")
             .setItems(names.toTypedArray()) { _, i ->
                 when (i) {
                     in places.indices -> switchTo(places[i])
                     places.size -> suggestPlace("새 장소", "") { name, spot -> store.add(name, spot); placeChanged() }
+                    places.size + 1 -> searchPlace("새 장소") { name, spot -> store.add(name, spot); placeChanged() }
                     else -> askName("새 장소", "") { store.add(it); placeChanged() }
                 }
             }.show()
@@ -332,7 +333,7 @@ class MainActivity : BaseActivity() {
     private fun render() {
         val place = store.current()
         val refLabel = FloorCalculator.label(place.refFloor)
-        text(R.id.place, "${place.name} ▾")
+        text(R.id.place, if (store.users().size > 1) "${place.name} · ${place.user} ▾" else "${place.name} ▾")
         text(R.id.refFloor, refLabel)
         text(R.id.markRef, "지금 ${refLabel}에 있어요")
 

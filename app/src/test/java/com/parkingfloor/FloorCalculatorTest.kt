@@ -80,6 +80,13 @@ class FloorCalculatorTest {
         assertNull(Place.fromJson(JSONObject(plain.toJson().toString())).spot)
     }
 
+    @Test fun placeKeepsUserAndReadsOldFormat() {
+        val p = Place(9, "집", user = "아빠")
+        assertEquals(p, Place.fromJson(JSONObject(p.toJson().toString())))
+        val old = plain.toJson().apply { remove("user") }
+        assertEquals(Place.DEFAULT_USER, Place.fromJson(old).user)
+    }
+
     @Test fun picksNearestPlaceWithin200m() {
         val here = Spot(37.5663, 126.9779)
         val near = Place(2, "시청", spot = Spot(37.5670, 126.9779)) // 약 78m
@@ -93,6 +100,13 @@ class FloorCalculatorTest {
         assertEquals("서울시청", Geo.suggestName("서울시청", "세종대로", "110", null))
         assertEquals("서울특별시 중구", Geo.suggestName(null, null, null, "대한민국 서울특별시 중구"))
         assertNull(Geo.suggestName(null, null, null, null))
+    }
+
+    @Test fun readsCoordinatesCopiedFromMap() {
+        val spot = Spot(37.5663, 126.9779)
+        listOf("37.5663, 126.9779", " (37.5663,126.9779) ", "37.5663 126.9779")
+            .forEach { assertEquals(spot, Geo.parseSpot(it)) }
+        listOf("세종대로 110", "110 12", "95.1, 126.9", "").forEach { assertNull(Geo.parseSpot(it)) }
     }
 
     @Test fun describesCarFromWhereIAm() {

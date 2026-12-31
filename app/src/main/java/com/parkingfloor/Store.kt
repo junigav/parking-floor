@@ -7,8 +7,55 @@ import org.json.JSONArray
 class Store(context: Context) {
     private val prefs = context.getSharedPreferences("parking", Context.MODE_PRIVATE)
 
-    fun places(): List<Place> {
-        val json = prefs.getString("places", null) ?: return listOf(Place(1, "기본 장소"))
+    fun users(): List<String> {
+        val json = prefs.getString("users", null) ?: return listOf(Place.DEFAULT_USER)
+        val a = JSONArray(json)
+        return List(a.length()) { a.getString(it) }
+    }
+
+    /** 장소를 설정하는 사용자. 이 사용자의 장소만 보인다. */
+    val user: String get() = users().let { all ->
+        all.firstOrNull { it == prefs.getString("user", null) } ?: all.first()
+    }
+
+    /** 장소가 바뀌므로 이전 장소에서 고친 층수는 버린다. */
+    fun selectUser(name: String) {
+        prefs.edit().putString("user", name).apply()
+        adjust = 0
+    }
+
+    /** 사용자마다 장소가 하나 이상 있어야 하므로 기본 장소를 함께 만든다. */
+    fun addUser(name: String) {
+        val all = allPlaces()
+        writeUsers(users() + name)
+        write(all + Place(all.maxOf { it.id } + 1, DEFAULT_PLACE, user = name))
+        selectUser(name)
+    }
+
+    fun renameUser(name: String) {
+        val old = user
+        val all = allPlaces()
+        writeUsers(users().map { if (it == old) name else it })
+        write(all.map { if (it.user == old) it.copy(user = name) else it })
+        prefs.edit().putString("user", name).apply()
+    }
+
+    /** 현재 사용자와 그 사용자의 장소를 지운다. */
+    fun deleteUser() {
+        val old = user
+        val all = allPlaces()
+        writeUsers(users() - old)
+        write(all.filter { it.user != old })
+        selectUser(users().first())
+    }
+
+    private fun writeUsers(list: List<String>) =
+        prefs.edit().putString("users", JSONArray(list).toString()).apply()
+
+    fun places(): List<Place> = user.let { u -> allPlaces().filter { it.user == u } }
+
+    private fun allPlaces(): List<Place> {
+        val json = prefs.getString("places", null) ?: return listOf(Place(1, DEFAULT_PLACE))
         val a = JSONArray(json)
         return List(a.length()) { Place.fromJson(a.getJSONObject(it)) }
     }
@@ -21,15 +68,15 @@ class Store(context: Context) {
     fun select(id: Long) = prefs.edit().putLong("current", id).apply()
 
     fun add(name: String, spot: Spot? = null) {
-        val all = places()
-        val place = Place(all.maxOf { it.id } + 1, name, spot = spot)
+        val all = allPlaces()
+        val place = Place(all.maxOf { it.id } + 1, name, spot = spot, user = user)
         write(all + place)
         select(place.id)
     }
 
-    fun update(place: Place) = write(places().map { if (it.id == place.id) place else it })
+    fun update(place: Place) = write(allPlaces().map { if (it.id == place.id) place else it })
 
-    fun delete(id: Long) = write(places().filter { it.id != id })
+    fun delete(id: Long) = write(allPlaces().filter { it.id != id })
 
     private fun write(list: List<Place>) =
         prefs.edit().putString("places", JSONArray(list.map { it.toJson() }).toString()).apply()
@@ -102,4 +149,8 @@ class Store(context: Context) {
 
     private fun save(key: String, r: Reading) = prefs.edit()
         .putFloat(key, r.hpa.toFloat()).putLong(key + "_at", r.at).putInt(key + "_floor", r.floor).apply()
+
+    private companion object {
+        const val DEFAULT_PLACE = "기본 장소"
+    }
 }

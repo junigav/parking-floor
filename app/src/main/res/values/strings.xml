@@ -19,7 +19,8 @@
     <string name="arrow">↑</string>
     <string name="manage_place">장소 설정</string>
     <string name="suggest">현재 위치로 이름 제안</string>
-    <string name="spot_none">저장된 위치 없음. 좌표는 주소로 바꿀 때만 폰의 주소 변환 서비스로 전송됩니다.</string>
+    <string name="search">주소로 위치 찾기</string>
+    <string name="spot_none">저장된 위치 없음. 좌표와 검색한 주소는 찾을 때만 폰의 주소 변환 서비스로 전송됩니다.</string>
     <string name="spot_saved">위치 저장됨. 근처에서 앱을 열면 이 장소를 제안합니다.</string>
     <string name="rename">이름 변경</string>
     <string name="delete_place">장소 삭제</string>
